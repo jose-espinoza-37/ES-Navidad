@@ -2,6 +2,7 @@ import pygame
 from .Graphics_Data import *
 from .Uniform import *
 from .Transformations import *
+from .Utils import load_texture  
 
 
 class Mesh:
@@ -11,7 +12,8 @@ class Mesh:
                  scale=pygame.Vector3(1, 1, 1),
                  move_rotation=Rotation(0, pygame.Vector3(0, 1, 0)),
                  move_translate=pygame.Vector3(0, 0, 0),
-                 move_scale=pygame.Vector3(1, 1, 1)
+                 move_scale=pygame.Vector3(1, 1, 1),
+                 texture_file="models/blanco.png"  
                  ):
         self.vertices = vertices
         self.vertex_normals = vertex_normals
@@ -25,6 +27,10 @@ class Mesh:
         colors.create_variable(program_id, "vertex_color")
         v_normals = Graphics_Data("vec3", vertex_normals)
         v_normals.create_variable(program_id, "vertex_normal")
+        # NUEVO: coordenadas UV y textura
+        uvs = Graphics_Data("vec2", self.vertex_uvs)
+        uvs.create_variable(program_id, "vertex_uv")
+        self.texture_id = load_texture(texture_file)
         self.program_id = program_id
         self.transformation_mat = identity_mat()
         self.transformation_mat = rotateA(self.transformation_mat, rotation.angle, rotation.axis)
@@ -46,5 +52,6 @@ class Mesh:
         self.transformation = Uniform("mat4", self.transformation_mat)
         self.transformation.find_variable(self.program_id, "model_mat")
         self.transformation.load()
+        glBindTexture(GL_TEXTURE_2D, self.texture_id)  
         glBindVertexArray(self.vao_ref)
         glDrawArrays(self.draw_type, 0, len(self.vertices))
