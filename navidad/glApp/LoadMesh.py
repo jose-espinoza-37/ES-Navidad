@@ -6,7 +6,6 @@ import random
 from .Utils import *
 
 
-
 class LoadMesh(Mesh):
     def __init__(self, filename, program_id, draw_type=GL_TRIANGLES,
                  location=pygame.Vector3(0, 0, 0),
@@ -14,7 +13,8 @@ class LoadMesh(Mesh):
                  scale=pygame.Vector3(1, 1, 1),
                  move_rotation=Rotation(0, pygame.Vector3(0, 1, 0)),
                  move_translate=pygame.Vector3(0, 0, 0),
-                 move_scale=pygame.Vector3(1, 1, 1)
+                 move_scale=pygame.Vector3(1, 1, 1),
+                 texture_file="models/blanco.png"  
                  ):
         coordinates, triangles, uvs, uvs_ind, normals, normal_ind = self.load_drawing(filename)
         vertices = format_vertices(coordinates, triangles)
@@ -28,7 +28,8 @@ class LoadMesh(Mesh):
         super().__init__(program_id, vertices, vertex_normals, vertex_uvs, colors, draw_type, location, rotation, scale,
                          move_rotation=move_rotation,
                          move_translate=move_translate,
-                         move_scale=move_scale)
+                         move_scale=move_scale,
+                         texture_file=texture_file)  
 
     def load_drawing(self, filename):
         vertices = []
