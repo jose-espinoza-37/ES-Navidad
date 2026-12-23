@@ -35,6 +35,9 @@ class PyOGApp():
         self.initialise()
         pygame.event.set_grab(True)
         pygame.mouse.set_visible(False)
+        center = (self.screen_width // 2, self.screen_height // 2)
+        pygame.mouse.set_pos(center)
+        self.camera.last_mouse = pygame.math.Vector2(center)
         while not done:
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:

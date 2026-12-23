@@ -2,12 +2,12 @@ import numpy as np
 import pygame
 from OpenGL.GLU import *
 from math import *
-from .Transformations import *  # CAMBIO: con "s"
+from .Transformations import *  
 from .Uniform import *
 
 class Camera:
     def __init__(self, program_id, w, h):
-        self.transformation = identity_mat()  # CAMBIO: antes identity_matrix()
+        self.transformation = identity_mat()  
         self.last_mouse = pygame.math.Vector2(0, 0)
         self.mouse_sensitivityX = 0.1
         self.mouse_sensitivityY = 0.1
@@ -35,9 +35,9 @@ class Camera:
         up = pygame.Vector3(0.0, 1.0, 0.0)
         angle = forward.angle_to(up)
 
-        self.transformation = rotate(self.transformation, yaw, "Y", False)  # CAMBIO: "Y" mayúscula
+        self.transformation = rotate(self.transformation, yaw, "Y", False)  
         if angle < 170.0 and pitch > 0.0 or angle > 30.0 and pitch < 0.0:
-            self.transformation = rotate(self.transformation, pitch, "X", True)  # CAMBIO: "X" mayúscula
+            self.transformation = rotate(self.transformation, pitch, "X", True)  
 
     def update(self):
         if pygame.mouse.get_visible():
